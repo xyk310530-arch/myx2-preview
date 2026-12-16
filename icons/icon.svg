@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="沉舟牧野 X.">
+  <rect width="512" height="512" fill="#FAF2EF" />
+  <circle cx="256" cy="205" r="87" fill="#EEAA9D" />
+  <path d="M0 348c62-40 108-20 146 6 38 26 74 8 112-22 48-38 96-24 254 34v146H0z" fill="#141212" opacity="0.88" />
+  <path d="M0 404c74-30 122-8 164 8 42 16 86 2 130-18 50-22 106-12 218 16v102H0z" fill="#141212" />
+</svg>
