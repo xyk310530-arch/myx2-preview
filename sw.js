@@ -1,13 +1,18 @@
 /* 沉舟牧野 X. Service Worker：应用外壳离线可用，阅读数据仍只在 IndexedDB。 */
 const CACHE_NAME = 'myx-shell-v1';
+/* 构建时由 vite 插件回填（pdf.js worker 带哈希文件名）；开发态为空。 */
+self.__MYX_PRECACHE__ = ["/myx2-preview/assets/pdf.worker.min-yatZIOMy.mjs"];
 const PRECACHE = ['/myx2-preview/', '/myx2-preview/index.html', '/myx2-preview/manifest.webmanifest', '/myx2-preview/icons/icon-192.png', '/myx2-preview/icons/icon-512.png'];
+const EXTRA_PRECACHE = Array.isArray(self.__MYX_PRECACHE__) ? self.__MYX_PRECACHE__ : [];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       await Promise.all(
-        PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => undefined)),
+        [...PRECACHE, ...EXTRA_PRECACHE].map((url) =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => undefined),
+        ),
       );
       await self.skipWaiting();
     })(),
@@ -36,10 +41,10 @@ self.addEventListener('fetch', (event) => {
         try {
           const response = await fetch(request);
           const cache = await caches.open(CACHE_NAME);
-          await cache.put('/index.html', response.clone());
+          await cache.put('/myx2-preview/index.html', response.clone());
           return response;
         } catch {
-          const cached = await caches.match('/index.html');
+          const cached = await caches.match('/myx2-preview/index.html');
           return cached ?? new Response('离线状态下无法打开页面', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
         }
       })(),
@@ -47,7 +52,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.startsWith('/assets/')) {
+  if (url.pathname.startsWith('/myx2-preview/assets/')) {
     event.respondWith(
       (async () => {
         const cached = await caches.match(request);
