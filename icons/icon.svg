@@ -1,6 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="沉舟牧野 X.">
-  <rect width="512" height="512" fill="#FAF2EF" />
-  <circle cx="256" cy="205" r="87" fill="#EEAA9D" />
-  <path d="M0 348c62-40 108-20 146 6 38 26 74 8 112-22 48-38 96-24 254 34v146H0z" fill="#141212" opacity="0.88" />
-  <path d="M0 404c74-30 122-8 164 8 42 16 86 2 130-18 50-22 106-12 218 16v102H0z" fill="#141212" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="沉舟牧野X 应用图标 方案一 朱印">
+  <title>MYX2 图标 · 方案一「朱印」</title>
+  <desc>小篆「梅」抽象骨架：左木（竖笔、上扬枝、根须）＋右每（撇、母字框、尾笔）。朱砂印面、纸色笔画、一点金。</desc>
+  <defs>
+    <filter id="ay-paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" seed="11" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5" intercept="0"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- 印面 -->
+  <rect id="field" x="-256" y="-256" width="1024" height="1024" fill="#A6342B"/>
+  <rect id="paper-grain" x="-256" y="-256" width="1024" height="1024" filter="url(#ay-paper)" opacity="0.12" style="mix-blend-mode:multiply"/>
+
+  <!-- 篆「梅」骨架｜整体右移 8、下移 4 作视觉居中 -->
+  <g id="mark" transform="translate(12 4)">
+    <g id="mei" fill="none" stroke="#F4EAD7" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 木：竖笔为骨 -->
+      <path id="mu-stem" d="M170 106 V 352"/>
+      <!-- 火：枝梢上挑 -->
+      <path id="mu-arm-l" d="M170 206 C148 196 128 184 108 170"/>
+      <path id="mu-arm-r" d="M170 206 C196 196 212 184 232 170"/>
+      <!-- 木：根须 -->
+      <path id="mu-root-l" d="M170 320 C160 344 152 358 144 370"/>
+      <path id="mu-root-r" d="M170 320 C180 344 188 358 196 370"/>
+      <!-- 水：撇笔作流动曲线 -->
+      <path id="mei-pie" d="M368 92 C350 128 326 168 306 200"/>
+      <!-- 土：母字框，顶边即「一」 -->
+      <rect id="mei-mu" x="284" y="230" width="96" height="126" rx="4"/>
+      <path id="mei-bar" d="M284 282 H 380"/>
+      <!-- 母字尾笔 -->
+      <path id="mei-wei" d="M302 356 C299 382 295 400 292 414"/>
+    </g>
+    <!-- 金：一点金属 -->
+    <circle id="jin" cx="334" cy="316" r="10" fill="#D3A263"/>
+  </g>
 </svg>
