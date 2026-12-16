@@ -1,5 +1,6 @@
 /* 沉舟牧野 X. Service Worker：应用外壳离线可用，阅读数据仍只在 IndexedDB。 */
-const CACHE_NAME = 'myx-shell-v1';
+// 6cb91cd-202612170338 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
+const CACHE_NAME = 'myx-shell-6cb91cd-202612170338';
 const PRECACHE = ['/myx2-preview/', '/myx2-preview/index.html', '/myx2-preview/manifest.webmanifest', '/myx2-preview/icons/icon-192.png', '/myx2-preview/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -22,6 +23,11 @@ self.addEventListener('activate', (event) => {
       await self.clients.claim();
     })(),
   );
+});
+
+self.addEventListener('message', (event) => {
+  // 设置页「重启生效」：让等待中的新版本立即接管。
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {

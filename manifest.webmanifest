@@ -12,8 +12,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#FAF2EF",
-  "theme_color": "#FAF2EF",
+  "background_color": "#A5342B",
+  "theme_color": "#A5342B",
   "categories": [
     "books",
     "productivity"
