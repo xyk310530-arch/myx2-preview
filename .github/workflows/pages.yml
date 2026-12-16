@@ -1,7 +1,8 @@
 name: Deploy preview to GitHub Pages
 
 on:
-  # Pages 站点尚未启用；启用后手动触发一次即可，避免每次推送都产生失败记录。
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
