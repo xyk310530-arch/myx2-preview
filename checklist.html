@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAF2EF" />
+    <title>沉舟牧野X · 真机验收清单</title>
+    <style>
+      :root {
+        --paper: #faf2ef;
+        --surface: #fffaf7;
+        --ink: #241d1b;
+        --ink-2: #4b403c;
+        --muted: #8a7b74;
+        --line: #e8dcd4;
+        --red: #a5342b;
+        --red-soft: #f7e7e3;
+        --green: #2f6b45;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        padding: 0 0 56px;
+        overflow-x: hidden;
+      }
+      header.top {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px 12px;
+        background: color-mix(in srgb, var(--paper) 92%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      h1 {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .sub {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .meter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--ink-2);
+      }
+      .meter__track {
+        flex: 1;
+        height: 5px;
+        border-radius: 999px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .meter__fill {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--red);
+        transition: width 180ms ease;
+      }
+      main {
+        padding: 14px 14px 0;
+      }
+      section {
+        margin-bottom: 14px;
+        padding: 14px 14px 6px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      h2 .no {
+        flex: none;
+        min-width: 20px;
+        font-size: 11px;
+        color: var(--red);
+        font-variant-numeric: tabular-nums;
+      }
+      .hint {
+        margin: 0 0 8px;
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted);
+        padding-left: 28px;
+      }
+      ul.items {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li.item {
+        border-top: 1px solid var(--line);
+      }
+      li.item:first-child {
+        border-top: 0;
+      }
+      label.row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 11px 0;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      label.row input {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        margin: 2px 0 0;
+        accent-color: var(--red);
+      }
+      .row__text {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .row__text small {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        line-height: 1.55;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      label.row input:checked + .row__text {
+        color: var(--green);
+      }
+      label.row input:checked + .row__text small {
+        color: var(--muted);
+      }
+      .tag {
+        display: inline-block;
+        margin-right: 6px;
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-size: 10px;
+        vertical-align: 1px;
+        color: var(--red);
+        background: var(--red-soft);
+        font-weight: 500;
+      }
+      .tag.pending {
+        color: var(--muted);
+        background: var(--line);
+      }
+      .record {
+        display: grid;
+        grid-template-columns: 86px minmax(0, 1fr);
+        gap: 8px 10px;
+        padding: 10px 0 12px;
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+      .record span.label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .record input {
+        width: 100%;
+        min-height: 36px;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        font: inherit;
+        font-size: 13px;
+        color: var(--ink);
+      }
+      .footer-actions {
+        display: flex;
+        gap: 10px;
+        padding: 4px 14px 0;
+      }
+      button.ghost {
+        flex: 1;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        font: inherit;
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+      .note {
+        margin: 10px 14px 0;
+        padding: 12px 14px;
+        border-left: 2px solid var(--red);
+        border-radius: 10px;
+        background: var(--surface);
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--ink-2);
+      }
+      .note strong {
+        color: var(--red);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <h1>沉舟牧野X · 真机验收清单</h1>
+      <p class="sub">390×844 为主（320–430 兼容）· 目标小米 14 Pro · 勾选结果只存本机浏览器</p>
+      <div class="meter">
+        <span id="meterText">0 / 0 项</span>
+        <span class="meter__track"><span class="meter__fill" id="meterFill"></span></span>
+      </div>
+    </header>
+
+    <main id="list">
+      <section>
+        <h2><span class="no">01</span>启动与外壳</h2>
+        <p class="hint">安装到主屏后逐条走一遍；状态栏应是纸色，启动画面仍是朱红。</p>
+        <ul class="items">
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">首页能正常打开，启动页退出后进入书架<small>没有白屏、没有一直转圈；断网冷启动也能进。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">状态栏是纸色，不是整块朱红<small>Android 状态栏图标清晰可读；顶栏、底栏是纸色加一条发丝线。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">底部五个入口齐备：书架 / 学习 / 开书 / AI / 设置<small>每个入口热区不小于 44px；选中项是朱红字加小标记。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">页面左右没有横向溢出，也不出现整页缩放<small>320 / 390 / 430 三档都看一遍。</small></span></label></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="no">02</span>书架</h2>
+        <p class="hint">重点看导入、性能与分组这条链路。</p>
+        <ul class="items">
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">导入 TXT / EPUB / PDF：选完文件立即开始<small>标题取文件名、作者留空；书架顶部出进度；只有重名或格式不对才提示。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">300 本时滚动与拖动不顿，封面懒加载出缩略图<small>分组计数与筛选切换不卡。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">新建分组：点「+ 新建」→ 输入名称 → 确认 → 组出现在分组条<small>键盘弹起时确认按钮仍在视口内；连续建两个组不互相覆盖。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">长按拿起一本书拖到分组上，松手入组，计数变 1<small>点该组只显示这本书；刷新后顺序与分组都还在。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">长按后自由排序，松手落位，刷新后顺序仍在</span></label></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="no">03</span>阅读</h2>
+        <p class="hint">进度这条是上一轮 P0，务必在真机上退三次、杀一次再确认。</p>
+        <ul class="items">
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">翻到第 N 章、滚到中段后退出阅读器，再次进入仍在原位置<small>书 ID、章、章内位置都要对上。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">应用切后台再回来、系统杀掉进程后重开，位置仍在</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">如果某章被删改，打开时回到最近的有效位置，不白屏</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">长按正文只出「记一句 / 问 AI / 存素材」，不出现系统复制菜单</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">夜读、字号、行距切换后正文可读，浮层不是亮面</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">设置等非输入页面轻点文字不弹「复制」</span></label></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="no">04</span>学习 · 拆书</h2>
+        <p class="hint">入口必须是「选书即进」，不该先填研究名称、目标、计划。</p>
+        <ul class="items">
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">点「选书开始」选 1 本 → 直接进单本全屏阅读<small>没有任何前置表单或中间页。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">选 2 本 → 默认两列并排，各有独立换章与滚动</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">选 3 本 → 默认一屏一本轮换，右上角可切并排 / 轮换<small>切换后每本的章节与进度不丢；左右滑或点书签能换本。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">一章里点一下只选中并呼出上下工具条，再点收起<small>拖动超过 10px 不算点击；目录要先点「目录 · 第 N 章」小条。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">输错章号（如「没有第 9 章」）只提示、不跳章</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">判断框只有一句话，空着也能存；记录都在阅读里按需打开</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">整本进度按 (章序 + 章内比) / 总章数 显示，切本不串</span></label></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="no">05</span>学习 · 技法</h2>
+        <ul class="items">
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">导入技法资料：选完或粘完就开始切，不填标题、分类<small>来源仍可追溯。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">技法是一张张卡：收藏 / 照做 / 记一笔 都能用</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">收藏与记录刷新后仍在</span></label></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="no">06</span>开书 <span class="tag pending">待数据层 v14</span></h2>
+        <p class="hint">数据层 v14（作品 / 卷 / 章 / 场景 / 正文 / 版本）到位后再验，本轮只看入口不报错。</p>
+        <ul class="items">
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">开书入口可进入，没有假按钮、没有空白死路</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">v14 交付后补验：新建作品、卷章场景、正文编辑、自动存版本、冲突提示</span></label></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="no">07</span>AI 与设置</h2>
+        <ul class="items">
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">AI 页可填 Key / 接口地址 / 模型名，保存后刷新仍在<small>只在本机，不上传；页面明确写着「未接入」。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">关于页只显示应用名 + 版本号，数据库版本是一行小字<small>没有「检查更新」按钮，也没有版本升级弹窗打断使用。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">导出完整备份：文件名可读（牧野X-完整备份-日期-时间.json）<small>能看到文件名、大小、保存位置；调起系统保存面板或明确提示去下载目录找。</small></span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">「最近一次导出」显示时间、文件名、大小、结果</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">恢复先出预览与数据量，再确认；取消不会动数据</span></label></li>
+          <li class="item"><label class="row"><input type="checkbox" /><span class="row__text">清空数据、导出等动作都不会「点一下就执行」<small>都要先确认或进二级页；导航行不顺手触发动作。</small></span></label></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="no">08</span>真机环境记录</h2>
+        <div class="record">
+          <span class="label">设备</span><input id="rec-device" placeholder="小米 14 Pro / 其他" />
+          <span class="label">系统</span><input id="rec-os" placeholder="HyperOS 版本 / Android 版本" />
+          <span class="label">浏览器</span><input id="rec-browser" placeholder="Chrome / 主屏 PWA" />
+          <span class="label">应用版本</span><input id="rec-version" placeholder="设置 - 关于页显示" />
+          <span class="label">数据库版本</span><input id="rec-db" placeholder="设置 - 关于页小字显示" />
+          <span class="label">验收人 / 日期</span><input id="rec-who" placeholder="姓名 + 日期" />
+        </div>
+      </section>
+    </main>
+
+    <div class="footer-actions">
+      <button type="button" class="ghost" id="reset">清空勾选</button>
+    </div>
+
+    <p class="note">
+      <strong>判定口径：</strong>自动化通过不等于真机通过。以上任一条在真机上不成立，就记一条缺陷（机型、系统、步骤、截图），不要跳过；全部勾满并由验收人签字后才算放行。
+    </p>
+
+    <script>
+      (function () {
+        var KEY = 'myx2-checklist-v1';
+        var boxes = Array.prototype.slice.call(document.querySelectorAll('label.row input'));
+        var fill = document.getElementById('meterFill');
+        var text = document.getElementById('meterText');
+        var stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+        } catch (e) {
+          stored = {};
+        }
+        var recordInputs = Array.prototype.slice.call(document.querySelectorAll('.record input'));
+        recordInputs.forEach(function (input) {
+          if (stored['rec:' + input.id]) input.value = stored['rec:' + input.id];
+        });
+
+        function persist() {
+          var data = {};
+          boxes.forEach(function (box, index) {
+            if (box.checked) data['c' + index] = 1;
+          });
+          recordInputs.forEach(function (input) {
+            if (input.value.trim()) data['rec:' + input.id] = input.value.trim();
+          });
+          try {
+            localStorage.setItem(KEY, JSON.stringify(data));
+          } catch (e) {
+            /* 隐私模式下忽略 */
+          }
+        }
+
+        function render() {
+          var done = boxes.filter(function (box) {
+            return box.checked;
+          }).length;
+          text.textContent = done + ' / ' + boxes.length + ' 项';
+          fill.style.width = boxes.length ? (done / boxes.length) * 100 + '%' : '0%';
+        }
+
+        boxes.forEach(function (box, index) {
+          if (stored['c' + index]) box.checked = true;
+          box.addEventListener('change', function () {
+            persist();
+            render();
+          });
+        });
+        recordInputs.forEach(function (input) {
+          input.addEventListener('input', persist);
+        });
+        document.getElementById('reset').addEventListener('click', function () {
+          boxes.forEach(function (box) {
+            box.checked = false;
+          });
+          persist();
+          render();
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
