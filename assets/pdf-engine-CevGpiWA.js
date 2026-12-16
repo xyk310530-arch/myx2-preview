@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-9C0vUP4u.js";import{t}from"./index-CMXeSOK2.js";var n=`/myx2-preview/assets/pdf.worker.min-yatZIOMy.mjs`,r=e({loadPdfEngine:()=>a}),i=null;function a(){return i||=t(()=>import(`./pdf-CdnQ2m5D.js`).then(e=>(e.GlobalWorkerOptions.workerSrc=n,e)),[])}export{r as n,a as t};
