@@ -1,6 +1,6 @@
 /* 沉舟牧野 X. Service Worker：应用外壳离线可用，阅读数据仍只在 IndexedDB。 */
-// ff91c62-202612171751 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
-const CACHE_NAME = 'myx-shell-ff91c62-202612171751';
+// 6a23620-202612171800 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
+const CACHE_NAME = 'myx-shell-6a23620-202612171800';
 const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
