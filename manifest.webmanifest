@@ -9,7 +9,7 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#A5342B",
+  "background_color": "#f5efe6",
   "theme_color": "#f5efe6",
   "categories": ["books", "productivity"],
   "icons": [
