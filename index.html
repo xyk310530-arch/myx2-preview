@@ -9,6 +9,7 @@
     <meta name="theme-color" content="#f5efe6" />
     <meta name="description" content="沉舟牧野 X. — 本地优先的阅读、研究与创作空间" />
     <link rel="manifest" href="/myx2-preview/manifest.webmanifest" />
+    <link rel="preload" as="image" href="/myx2-preview/splash/bg-plate.webp" fetchpriority="high" />
     <link rel="icon" type="image/svg+xml" href="/myx2-preview/icons/icon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/myx2-preview/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/myx2-preview/icons/apple-touch-icon-180.png" />
@@ -16,7 +17,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="沉舟牧野 X." />
     <title>沉舟牧野 X.</title>
-    <style>html{background-color:#f5efe6}#app:empty{background-color:#a5342b;min-height:100dvh}</style>
+    <style>html{background-color:#f5efe6}#app:empty{background-color:#a5342b;min-height:100dvh}.boot-splash{z-index:99;background:linear-gradient(#3a2450 0%,#7c3b5e 32%,#c85e63 56%,#eb9a6b 72%,#d27877 86%,#9d5a72 100%);position:fixed;inset:0;overflow:hidden}html[data-theme=night] .boot-splash:not(.boot-splash--static){display:none}.boot-splash img{object-fit:cover;width:100%;height:100%;display:block}.boot-splash--static{z-index:101}</style>
     <script>
       /* 冷启动：阅读页且上次是夜读时，在 Vue 挂载前先压暗底色，避免刷新时先闪一大段米色。 */
       (function () {
@@ -34,10 +35,18 @@
         }
       })();
     </script>
-    <script type="module" crossorigin src="/myx2-preview/assets/index-CigTwtYw.js"></script>
-    <link rel="stylesheet" crossorigin href="/myx2-preview/assets/index-DQNZUS-L.css">
+    <script type="module" crossorigin src="/myx2-preview/assets/index-5WCHzQxx.js"></script>
+    <link rel="stylesheet" crossorigin href="/myx2-preview/assets/index-CbGm_wC4.css">
   </head>
   <body>
     <div id="app"></div>
+    <div id="boot-splash" class="boot-splash" aria-hidden="true">
+      <img src="/myx2-preview/splash/bg-plate.webp" alt="" />
+    </div>
+    <noscript>
+      <div class="boot-splash boot-splash--static">
+        <img src="/myx2-preview/splash/first-frame.webp" alt="沉舟牧野 X." />
+      </div>
+    </noscript>
   </body>
 </html>
