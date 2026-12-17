@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" content="#f5efe6" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="沉舟牧野 X. — 本地优先的阅读、研究与创作空间" />
     <link rel="manifest" href="/myx2-preview/manifest.webmanifest" />
     <link rel="preload" as="image" href="/myx2-preview/splash/bg-plate.webp" fetchpriority="high" />
@@ -17,26 +17,26 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="沉舟牧野 X." />
     <title>沉舟牧野 X.</title>
-    <style>html{background-color:#f5efe6}#app:empty{background-color:#a5342b;min-height:100dvh}.boot-splash{z-index:99;background:linear-gradient(#3a2450 0%,#7c3b5e 32%,#c85e63 56%,#eb9a6b 72%,#d27877 86%,#9d5a72 100%);position:fixed;inset:0;overflow:hidden}html[data-theme=night] .boot-splash:not(.boot-splash--static){display:none}.boot-splash img{object-fit:cover;width:100%;height:100%;display:block}.boot-splash--static{z-index:101}</style>
+    <style>html{background-color:#fff}#app:empty{background-color:#fff;min-height:100dvh}.boot-splash{z-index:99;background:linear-gradient(#3a2450 0%,#7c3b5e 32%,#c85e63 56%,#eb9a6b 72%,#d27877 86%,#9d5a72 100%);position:fixed;inset:0;overflow:hidden}html[data-reader-night=true] .boot-splash:not(.boot-splash--static){display:none}.boot-splash img{object-fit:cover;width:100%;height:100%;display:block}.boot-splash--static{z-index:101}</style>
     <script>
-      /* 冷启动：阅读页且上次是夜读时，在 Vue 挂载前先压暗底色，避免刷新时先闪一大段米色。 */
+      /* 冷启动：仅阅读页且上次是夜读时预压暗，夜读偏好不得带到其他路由。 */
       (function () {
         try {
           var hash = window.location.hash || '';
           var isReader = hash.indexOf('#/reader/') === 0;
           if (!isReader) return;
           if (window.localStorage.getItem('myx:reader-theme') !== 'ink') return;
-          document.documentElement.setAttribute('data-theme', 'night');
+          document.documentElement.setAttribute('data-reader-night', 'true');
           document.documentElement.style.backgroundColor = '#141110';
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', '#141110');
         } catch (error) {
-          /* 隐私模式读不到 localStorage，保持纸色即可。 */
+          /* 隐私模式读不到 localStorage，保持白底即可。 */
         }
       })();
     </script>
-    <script type="module" crossorigin src="/myx2-preview/assets/index-VCtieQVY.js"></script>
-    <link rel="stylesheet" crossorigin href="/myx2-preview/assets/index-I2WCiiS7.css">
+    <script type="module" crossorigin src="/myx2-preview/assets/index-QpCd7nbF.js"></script>
+    <link rel="stylesheet" crossorigin href="/myx2-preview/assets/index-BN4cNx7Y.css">
   </head>
   <body>
     <div id="app"></div>
