@@ -1,7 +1,7 @@
 /* 沉舟牧野 X. Service Worker：应用外壳离线可用，阅读数据仍只在 IndexedDB。 */
-// b1e88ee-202612170606 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
-const CACHE_NAME = 'myx-shell-b1e88ee-202612170606';
-const PRECACHE = ['/myx2-preview/', '/myx2-preview/index.html', '/myx2-preview/manifest.webmanifest', '/myx2-preview/icons/icon-192.png', '/myx2-preview/icons/icon-512.png'];
+// c58a700-202612171722 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
+const CACHE_NAME = 'myx-shell-c58a700-202612171722';
+const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -42,10 +42,10 @@ self.addEventListener('fetch', (event) => {
         try {
           const response = await fetch(request);
           const cache = await caches.open(CACHE_NAME);
-          await cache.put('/myx2-preview/index.html', response.clone());
+          await cache.put('/index.html', response.clone());
           return response;
         } catch {
-          const cached = await caches.match('/myx2-preview/index.html');
+          const cached = await caches.match('/index.html');
           return cached ?? new Response('离线状态下无法打开页面', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
         }
       })(),
@@ -53,7 +53,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.startsWith('/myx2-preview/assets/')) {
+  if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
       (async () => {
         const cached = await caches.match(request);
