@@ -1,0 +1,1 @@
+function e(e){let t=e.options.history.state;return!(typeof t.back==`string`&&t.back)}export{e as t};
