@@ -1,6 +1,6 @@
-# MYX2 公版书架 TXT 素材清单（30 本）
+# MYX2 公版书架 TXT 素材清单（第一批 30 本 + 第三批 9 本）
 
-生成日期：2026-12-17　│　目录：`/workspace/public-domain-books/`　│　编码：UTF-8（无 BOM）　│　换行：LF
+生成日期：2026-12-17（第三批补记：2026-12-18）　│　目录：`/workspace/public-domain-books/`　│　编码：UTF-8（无 BOM）　│　换行：LF
 
 用途：导入《沉舟牧野 X.》书架，作为纯文本阅读素材。全部文本为公有领域原文（中文古典小说 + 英文原著及其公版英译），不含现代白话改写、不含仍在版权期的译本。
 
@@ -8,7 +8,9 @@
 
 - 第一辑：15 本（中文古典 10 + 英文原著 5）
 - 第二辑：15 本（英文原著 13 + 公版英译 2）
-- 合计：30 本，全部 UTF-8、简体中文/英文原文，章节标题保留原样
+- 第三批：9 本（中文历史演义 / 公案长篇，2026-12-18 并入）
+- 合计：30 本见本清单，另第二批 29 本（书目见 `src/library/public-domain-books.ts`）；书架合计 68 本（中文 48 / 英文 20）
+- 全部 UTF-8、简体中文/英文原文，章节标题保留原样
 - 每本文件开头有 4—6 行元信息（书名、作者、版本、来源 URL、版权状态），其后为正文
 - 字数列：中文按汉字计（不含标点空白），英文按空格分词计
 
@@ -51,6 +53,24 @@
 | The-Time-Machine.txt | The Time Machine | 英文 | H. G. Wells | 16 | 32,622 | https://www.gutenberg.org/ebooks/35 | 公有领域（1895 年出版，早于 1929） | 另有 Epilogue |
 | War-and-Peace.txt | War and Peace | 英文 | Leo Tolstoy | 365 | 575,424 | https://www.gutenberg.org/ebooks/2600 | 公有领域（1869 年出版，早于 1929） | 15 卷 + 尾声 |
 | Anna-Karenina.txt | Anna Karenina | 英文 | Leo Tolstoy | 239 | 350,649 | https://www.gutenberg.org/ebooks/1399 | 公有领域（1878 年出版，早于 1929） | 8 部 |
+
+## 第三批（9 本，2026-12-18 并入）
+
+中文历史演义 / 公案长篇。与前述 30 本及第二批 29 本均无重复；每本文件头 5 行为元信息（书名、作者、版本、来源、版权状态）。
+
+| 文件 | 书名 | 语言 | 作者 | 章节数 | 字数 | 来源 URL | 版权状态 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 隋唐演义.txt | 《隋唐演义》 | 简体中文 | 褚人获（清） | 100 | 521,249 | https://github.com/garychowcmu/daizhigev20/blob/master/集藏/演义/隋唐演义.txt | 公有领域（清康熙间人，原刊早于 1929） | 缺字 □ 90 处 |
+| 说唐全传.txt | 《说唐全传》 | 简体中文 | 佚名（清） | 66 | 167,124 | https://github.com/garychowcmu/daizhigev20/blob/master/集藏/话本/说唐.txt | 公有领域（清乾隆间已有刊本，早于 1929） | 源本实存六十六回，未补后二回；缺字 □ 1 处 |
+| 杨家将演义.txt | 《杨家将演义》 | 简体中文 | 熊大木（明）编 | 50 | 121,887 | https://github.com/garychowcmu/daizhigev20/blob/master/集藏/话本/杨家将传.txt | 公有领域（明代作品，原刊早于 1929） |  |
+| 三侠五义.txt | 《三侠五义》 | 简体中文 | 石玉昆（清）述 | 120 | 422,341 | https://github.com/garychowcmu/daizhigev20/blob/master/集藏/话本/三侠五义.txt | 公有领域（作者卒于 1871 年，原刊于光绪初年） | 今人注释块已剔除；缺字 □ 146 处 |
+| 儿女英雄传.txt | 《儿女英雄传》 | 简体中文 | 文康（清） | 41（40 回 + 序） | 471,892 | https://github.com/garychowcmu/daizhigev20/blob/master/集藏/话本/儿女英雄传.txt | 公有领域（原刊于光绪初年，早于 1929） | 「缘起首回」并入序章；缺字 □ 56 处 |
+| 包公案.txt | 《包公案》 | 简体中文 | 安遇时（明）编 | 100 | 144,460 | https://github.com/garychowcmu/daizhigev20/blob/master/集藏/话本/龙图公案.txt | 公有领域（明代作品，原刊早于 1929） | 明代《龙图公案》百则本；缺字 □ 4 处 |
+| 狄公案.txt | 《狄公案》 | 简体中文 | 佚名（清） | 64 | 172,425 | https://github.com/garychowcmu/daizhigev20/blob/master/集藏/话本/狄公案.txt | 公有领域（光绪二十八年序刊，1902 年，早于 1929） | 含光绪二十八年原序 |
+| 两晋演义.txt | 《两晋演义》 | 简体中文 | 蔡东藩（民国） | 100 | 481,361 | https://github.com/garychowcmu/daizhigev20/blob/master/集藏/演义/蔡东藩两晋演义.txt | 公有领域（作者 1945 年逝世，中国保护期 1996 年届满） | 含蔡东藩自序；缺字 □ 218 处 |
+| 南北史演义.txt | 《南北史演义》 | 简体中文 | 蔡东藩（民国） | 100 | 512,295 | https://github.com/garychowcmu/daizhigev20/blob/master/集藏/演义/蔡东藩南北史演义.txt | 公有领域（作者 1945 年逝世，中国保护期 1996 年届满） | 源本无自序；缺字 □ 83 处 |
+
+第三批合计 10,849,962 B、汉字 3,015,034 字、回目 740 回。
 
 ## 版权状态说明
 
