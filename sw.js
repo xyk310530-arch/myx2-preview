@@ -1,7 +1,17 @@
 /* 沉舟牧野 X. Service Worker：应用外壳离线可用，阅读数据仍只在 IndexedDB。 */
-// 6f1fc57-202612171912 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
-const CACHE_NAME = 'myx-shell-6f1fc57-202612171912';
-const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+// fa6af13-202612171949 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
+const CACHE_NAME = 'myx-shell-fa6af13-202612171949';
+// 相对 SW 自身解析，GitHub Pages 子路径（/myx2-preview/）下也不会缓存到站点根。
+const BASE_URL = new URL('./', self.location.href);
+const INDEX_URL = new URL('index.html', BASE_URL).href;
+const ASSETS_PATH = new URL('assets/', BASE_URL).pathname;
+const PRECACHE = [
+  BASE_URL.href,
+  INDEX_URL,
+  new URL('manifest.webmanifest', BASE_URL).href,
+  new URL('icons/icon-192.png', BASE_URL).href,
+  new URL('icons/icon-512.png', BASE_URL).href,
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -42,10 +52,10 @@ self.addEventListener('fetch', (event) => {
         try {
           const response = await fetch(request);
           const cache = await caches.open(CACHE_NAME);
-          await cache.put('/index.html', response.clone());
+          await cache.put(INDEX_URL, response.clone());
           return response;
         } catch {
-          const cached = await caches.match('/index.html');
+          const cached = await caches.match(INDEX_URL);
           return cached ?? new Response('离线状态下无法打开页面', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
         }
       })(),
@@ -53,7 +63,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.startsWith('/assets/')) {
+  if (url.pathname.startsWith(ASSETS_PATH)) {
     event.respondWith(
       (async () => {
         const cached = await caches.match(request);
