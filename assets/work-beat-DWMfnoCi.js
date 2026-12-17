@@ -1,0 +1,1 @@
+var e={setup:`铺垫`,conflict:`冲突`,turn:`转折`,payoff:`收束`,hook:`钩子`,other:`未定`},t=[`setup`,`conflict`,`turn`,`payoff`,`hook`,`other`];export{t as n,e as t};
