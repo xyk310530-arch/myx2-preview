@@ -1,1 +1,0 @@
-import{Qt as e,wn as t}from"./index-A6grCUz3.js";var n=6e3;function r(){let r=e(),i;function a(){i!==void 0&&(r.dismissToast(i),i=void 0)}function o(e,t){a(),i=r.toast(e,`default`,n,{label:`撤销`,onClick:async()=>{i=void 0;try{await t()}catch(e){r.toast(e instanceof Error?e.message:`恢复失败`,`danger`)}}})}return t(a),{showUndoToast:o,dismissUndoToast:a}}export{r as t};
