@@ -1,0 +1,1 @@
+var e=new Intl.DateTimeFormat(`zh-CN`,{hour:`2-digit`,minute:`2-digit`,hour12:!1});function t(e,t=Date.now()){if(!e)return`还没练过`;let n=Math.floor((t-e)/864e5);return n<=0?`今天`:n===1?`昨天`:`${n} 天前`}function n(t){return e.format(new Date(t))}function r(e,r=Date.now()){return`${t(e,r)} ${n(e)}`}export{r as n,t as r,n as t};
