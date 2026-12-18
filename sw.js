@@ -1,6 +1,6 @@
 /* 沉舟牧野 X. Service Worker：应用外壳离线可用，阅读数据仍只在 IndexedDB。 */
-// d7dbeba-202612190217 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
-const CACHE_NAME = 'myx-shell-d7dbeba-202612190217';
+// f98fdf6-202612190234 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
+const CACHE_NAME = 'myx-shell-f98fdf6-202612190234';
 // 相对 SW 自身解析，GitHub Pages 子路径（/myx2-preview/）下也不会缓存到站点根。
 const BASE_URL = new URL('./', self.location.href);
 const INDEX_URL = new URL('index.html', BASE_URL).href;
