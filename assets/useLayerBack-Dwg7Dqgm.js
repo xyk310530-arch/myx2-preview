@@ -1,0 +1,1 @@
+import{En as e,jn as t}from"./index-CQrzgREl.js";function n(n,r){let i=!1,a=!1;function o(){n.value&&(i=!1,a=!0,r(),queueMicrotask(()=>{a=!1}))}window.addEventListener(`popstate`,o),t(n,e=>{e?i||=(window.history.pushState({...window.history.state,g2Layer:Date.now()},``),!0):i&&!a&&(i=!1,window.history.back())}),e(()=>{window.removeEventListener(`popstate`,o)})}export{n as t};
