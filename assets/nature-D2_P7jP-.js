@@ -1,1 +1,0 @@
-function e(e){return e>1?`optional`:`essential`}function t(e){return e===`book`?`optional`:`essential`}function n(e){return e?`optional`:`essential`}export{t as n,e as r,n as t};
