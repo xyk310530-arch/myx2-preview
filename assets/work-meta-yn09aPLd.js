@@ -1,0 +1,1 @@
+import{B as e}from"./index-GXAcV55d.js";async function t(t,n){let r=await e(),i=await r.get(`works`,t);if(!i)throw Error(`作品不存在`);let a={...i,...n,updatedAt:Date.now()};return await r.put(`works`,a),a}async function n(){return(await(await e()).getAll(`works`)).sort((e,t)=>t.updatedAt-e.updatedAt)}export{t as n,n as t};
