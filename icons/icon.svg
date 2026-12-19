@@ -1,21 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="沉舟牧野X 应用图标 方案一 朱印">
-  <title>MYX2 图标 · 方案一「朱印」</title>
-  <desc>小篆「梅」抽象骨架：左木（竖笔、上扬枝、根须）＋右每（撇、母字框、尾笔）。朱砂印面、纸色笔画、一点金。</desc>
-  <defs>
-    <filter id="ay-paper" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" seed="11" result="noise"/>
-      <feColorMatrix in="noise" type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.5" intercept="0"/></feComponentTransfer>
-    </filter>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="沉舟牧野X 应用图标 白底墨梅">
+  <title>MYX2 图标 · 白底墨梅</title>
+  <desc>小篆「梅」抽象骨架：左木（竖笔、上扬枝、根须）＋右每（撇、母字框、尾笔）。白底、墨色笔画、一点朱砂。</desc>
 
-  <!-- 印面 -->
-  <rect id="field" x="-256" y="-256" width="1024" height="1024" fill="#A6342B"/>
-  <rect id="paper-grain" x="-256" y="-256" width="1024" height="1024" filter="url(#ay-paper)" opacity="0.12" style="mix-blend-mode:multiply"/>
+  <!-- 印面：纯白；启动与安装态都落白底 -->
+  <rect id="field" width="512" height="512" fill="#FFFFFF"/>
 
   <!-- 篆「梅」骨架｜整体右移 8、下移 4 作视觉居中 -->
   <g id="mark" transform="translate(12 4)">
-    <g id="mei" fill="none" stroke="#F4EAD7" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+    <g id="mei" fill="none" stroke="#292929" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
       <!-- 木：竖笔为骨 -->
       <path id="mu-stem" d="M170 106 V 352"/>
       <!-- 火：枝梢上挑 -->
@@ -32,7 +24,7 @@
       <!-- 母字尾笔 -->
       <path id="mei-wei" d="M302 356 C299 382 295 400 292 414"/>
     </g>
-    <!-- 金：一点金属 -->
-    <circle id="jin" cx="334" cy="316" r="10" fill="#D3A263"/>
+    <!-- 朱砂：一点落款 -->
+    <circle id="zhu" cx="334" cy="316" r="11" fill="#A6342B"/>
   </g>
 </svg>

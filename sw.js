@@ -1,6 +1,6 @@
 /* 沉舟牧野 X. Service Worker：应用外壳离线可用，阅读数据仍只在 IndexedDB。 */
-// 24f72ed-202612192019 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
-const CACHE_NAME = 'myx-shell-24f72ed-202612192019';
+// 2c0cc03-202612200057 在构建时替换为 commit + 构建时间，保证每次发布都能被更新检查发现。
+const CACHE_NAME = 'myx-shell-2c0cc03-202612200057';
 // 相对 SW 自身解析，GitHub Pages 子路径（/myx2-preview/）下也不会缓存到站点根。
 const BASE_URL = new URL('./', self.location.href);
 const INDEX_URL = new URL('index.html', BASE_URL).href;
@@ -11,6 +11,11 @@ const PRECACHE = [
   new URL('manifest.webmanifest', BASE_URL).href,
   new URL('icons/icon-192.png', BASE_URL).href,
   new URL('icons/icon-512.png', BASE_URL).href,
+  // 开屏首帧：四张风景图都预缓存，离线冷启动随机也能立即出图。
+  new URL('splash/bg-plate.webp', BASE_URL).href,
+  new URL('splash/scene-dusk-lake.webp', BASE_URL).href,
+  new URL('splash/scene-mist-mountain.webp', BASE_URL).href,
+  new URL('splash/scene-night-river.webp', BASE_URL).href,
 ];
 
 self.addEventListener('install', (event) => {
