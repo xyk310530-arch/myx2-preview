@@ -1,0 +1,1 @@
+function e(e,t){try{let n=e();return typeof n==`string`&&n.trim()?n:t}catch{return t}}var t=`沉舟牧野 X.`,n=e(()=>`0.1.0`,`0.1.0`),r=e(()=>`30fbf3e`,`dev`),i=e(()=>`2026-12-21 05:13`,`本地开发`);export{n as i,r as n,t as r,i as t};
