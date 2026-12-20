@@ -1,1 +1,0 @@
-var e={connection:`ai.connection`,usage:`ai.usage.v1`,candidates:`ai.candidates.v1`,quota:`ai.quota.v1`,legacyConfig:`ai.config`};function t(e){return e.startsWith(`ai.`)}var n=2e6,r=[1e6,2e6,5e6],i=2e3;export{t as a,n as i,e as n,i as r,r as t};

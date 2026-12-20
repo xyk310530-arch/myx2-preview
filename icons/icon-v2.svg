@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="沉舟牧野 X. 应用图标：墨野浮舟">
+  <title>沉舟牧野 X. · 墨野浮舟</title>
+  <desc>深墨绿旷野上一叶纸白小舟，两茎蒿草作帆。无文字、无细线，48px 仍可辨。</desc>
+  <defs>
+    <linearGradient id="field" x1="0.12" y1="0" x2="0.72" y2="1">
+      <stop offset="0" stop-color="#254A40"/>
+      <stop offset="0.52" stop-color="#17332C"/>
+      <stop offset="1" stop-color="#0A1915"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.46">
+      <stop offset="0" stop-color="#F1E9D8" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#F1E9D8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#field)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <g id="mark" transform="translate(0 -12) rotate(-3 256 340)">
+    <path id="reed-a" d="M 241 348 C 257 221.5, 287.85 150.2, 300 118 C 312.15 150.2, 319 233, 295 348 Z" fill="#F1E9D8"/>
+    <path id="reed-b" d="M 318 342 C 327.9 278.2, 346.6 242.24, 352 226 C 357.4 242.24, 359.05 284, 342 342 Z" fill="#F1E9D8"/>
+    <path id="hull" d="M 112 284 C 144 308 166 320 196 326 L 378 318 L 372 356 C 348 384 306 394 256 394 C 200 394 152 370 128 330 C 120 314 115 298 112 284 Z" fill="#F1E9D8"/>
+  </g>
+</svg>

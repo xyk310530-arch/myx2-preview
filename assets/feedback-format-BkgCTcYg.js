@@ -1,0 +1,3 @@
+function e(e){let t=e.split(/\r?\n/).map(e=>e.replace(/^\s*(?:\d+\s*[.、)]|[-*])\s*/,``).trim()).filter(Boolean);return(t.length>1?t:t.flatMap(e=>e.split(/；/))).map(e=>e.replace(/^\s*(?:\d+\s*[.、)]|[-*])\s*/,``).trim()).filter(Boolean).slice(0,3)}function t(t){let n=e(t);return Array.from({length:3},(e,t)=>n[t]??``)}function n(e){return e.map(e=>e.trim()).filter(Boolean).slice(0,3).map((e,t)=>`${t+1}. ${e}`).join(`
+`)}function r(e){let t=e.slice(0,3).map(e=>({title:`${e.location} · ${e.problem}`,detail:`动作：${e.action}
+验收：${e.acceptance}`,empty:!1}));for(;t.length<3;)t.push({title:`这一项本次没有必须改的地方`,detail:``,empty:!0});return t}function i(e,t){return(e??``).trim()||t[0]?.action?.trim()||`保持这一版，下一次换一个场景再练一次。`}export{t as i,i as n,r,n as t};
